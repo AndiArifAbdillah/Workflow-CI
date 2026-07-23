@@ -59,10 +59,15 @@ jobs:
 
       # --- ADVANCED: Build & Push Docker image ke Docker Hub ---
       - name: Build Docker Model
+        # --env-manager local: hindari template Dockerfile bawaan mlflow yang
+        # memasang python3.9 via apt (paket tsb tidak tersedia di base image
+        # runner sehingga docker build gagal). Mode 'local' memasang dependency
+        # langsung dengan pip ke python base image.
         run: |
           mlflow models build-docker \
             --model-uri "runs:/$RUN_ID/model" \
-            --name "$IMAGE_NAME"
+            --name "$IMAGE_NAME" \
+            --env-manager local
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
