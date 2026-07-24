@@ -1,8 +1,8 @@
 Tautan Docker Hub image hasil CI (mlflow models build-docker):
-https://hub.docker.com/r/andiarifabd/telco-churn-model
+https://hub.docker.com/r/andiarifabdillah/telco-churn-model
 
 Pull image:
-    docker pull andiarifabd/telco-churn-model:latest
+    docker pull andiarifabdillah/telco-churn-model:latest
 
 Menjalankan model sebagai REST API (port 8080 di dalam container):
-    docker run -p 5005:8080 andiarifabd/telco-churn-model:latest
+    docker run -p 5005:8080 andiarifabdillah/telco-churn-model:latest
